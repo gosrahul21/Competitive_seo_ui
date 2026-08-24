@@ -5,6 +5,8 @@ import { Layout } from './components/layout/Layout';
 import { Login } from './pages/Login';
 import { Projects } from './pages/Projects';
 import { ProjectDetails } from './pages/ProjectDetails';
+import { Settings } from './pages/Settings';
+import { ToastProvider } from './components/ui/Toast';
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { token } = useAuth();
@@ -19,6 +21,7 @@ function AppRoutes() {
       <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route index element={<Projects />} />
         <Route path="projects/:id" element={<ProjectDetails />} />
+        <Route path="settings" element={<Settings />} />
       </Route>
     </Routes>
   );
@@ -28,7 +31,9 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <AppRoutes />
+        <ToastProvider>
+          <AppRoutes />
+        </ToastProvider>
       </AuthProvider>
     </Router>
   );

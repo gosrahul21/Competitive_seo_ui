@@ -1,4 +1,7 @@
-const BASE_URL = 'http://localhost:3000/api';
+const isLocalEnv = window.location.hostname.includes('localhost') || window.location.hostname === '127.0.0.1';
+const BASE_URL = import.meta.env.VITE_API_URL || (isLocalEnv 
+  ? 'http://localhost:3000/api' 
+  : 'https://api.addsubtitles.info/api');
 
 export const apiClient = {
   async fetch(endpoint: string, options: RequestInit = {}) {
